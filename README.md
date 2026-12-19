@@ -100,6 +100,6 @@ python -m pytest
 - `presentation/` — project presentation and demo materials
 
 The repository does not include the raw dataset, generated indexes, or API
-credentials. No code license has been selected yet. Before making a repository
-public, check the dataset's terms and the redistribution rights for any
-dataset-derived files included here.
+credentials. The project's original code is MIT-licensed (see [`LICENSE`](LICENSE)).
+That license does not grant rights to the TREC-ToT dataset or other third-party
+materials; check their terms before reusing dataset-derived files included here.
