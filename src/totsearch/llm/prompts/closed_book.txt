@@ -1,0 +1,8 @@
+A person is trying to find a movie or TV show they half-remember. Using only your own knowledge (no search),
+list the <<N>> titles most likely to be the one they mean, best guess first. Use the exact English Wikipedia
+title where possible.
+
+Return only a JSON object: {"guesses": [{"title": "...", "year": 1999}, ...]}
+
+Description:
+<<QUERY>>

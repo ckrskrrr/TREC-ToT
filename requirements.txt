@@ -1,0 +1,32 @@
+# Install torch with CUDA first (RTX 2070 Super):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# then:
+#   pip install -r requirements.txt
+#   pip install -e .
+
+# core
+numpy
+scipy
+pandas
+snowballstemmer        # Porter stemming for the BM25 tokenizer
+
+# dense retrieval
+sentence-transformers
+faiss-cpu
+
+# LLM + external APIs
+google-genai           # Gemini (primary)
+groq                   # gpt-oss-120b (fallback)
+requests               # TMDB
+python-dotenv
+
+# web demo
+fastapi
+uvicorn
+
+# evaluation / tests
+ir_measures            # cross-check for our own scorer
+pytest
+
+# slides
+python-pptx

@@ -1,0 +1,5 @@
+experiment,system,split,MRR,S@1,S@10,S@100,S@1000,ms_per_query
+embed_model,dense_bge-small,train,0.06,0.04,0.1,0.2267,0.4933,362.6
+embed_model,hybrid_bge-small,train,0.0927,0.06,0.1667,0.32,0.5333,32.2
+embed_model,dense_bge-base,train,0.0722,0.0267,0.1733,0.3867,0.6333,622.5
+embed_model,hybrid_bge-base,train,0.1067,0.06,0.22,0.4133,0.6533,7.1

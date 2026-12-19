@@ -1,0 +1,7 @@
+experiment,system,split,MRR,S@1,S@10,S@100,S@1000,ms_per_query
+official,official_bm25,train,0.0703,0.0467,0.12,0.2533,0.4,0
+official,official_bm25,dev,0.0881,0.08,0.0933,0.18,0.4067,0
+official,official_distilbert,train,0.9728,0.96,1.0,1.0,1.0,0
+official,official_distilbert,dev,0.0743,0.04,0.1467,0.36,0.66,0
+official,official_gpt4,train,0.2372,0.2133,0.2933,0.3533,0.3533,0
+official,official_gpt4,dev,0.2167,0.1733,0.2867,0.32,0.32,0

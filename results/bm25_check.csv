@@ -1,0 +1,5 @@
+experiment,system,split,MRR,S@1,S@10,S@100,S@1000,ms_per_query
+bm25_check,ours_doc_bm25_k1=0.9_b=0.4,train,0.0481,0.0333,0.08,0.2,0.38,31.6
+bm25_check,ours_doc_bm25_k1=0.9_b=0.4,dev,0.0656,0.0467,0.0867,0.16,0.3667,29.2
+bm25_check,ours_doc_bm25_k1=1.2_b=0.75,train,0.0506,0.0333,0.08,0.24,0.44,34.9
+bm25_check,ours_doc_bm25_k1=1.2_b=0.75,dev,0.0797,0.0667,0.0933,0.24,0.4267,30.5

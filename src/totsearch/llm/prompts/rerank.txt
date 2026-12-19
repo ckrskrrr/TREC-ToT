@@ -1,0 +1,16 @@
+A person is trying to find a movie or TV show they half-remember. Below is their description, followed by
+<<N>> candidates from a search engine. Each candidate has its title, year and country, the start of its
+Wikipedia introduction, and the passage that best matched the description.
+
+Rank the candidates from most to least likely to be the one the person means. Judge mainly by how well the
+plot, characters and scenes match. People often misremember the year, country or small details, so do not
+discard a strong plot match because of one wrong detail. Respect anything they say it is NOT.
+
+Return only a JSON object: {"ranking": [candidate numbers, best first]}, listing every candidate number
+exactly once.
+
+Description:
+<<QUERY>>
+
+Candidates:
+<<CANDIDATES>>

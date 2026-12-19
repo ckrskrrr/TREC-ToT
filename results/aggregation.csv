@@ -1,0 +1,7 @@
+experiment,system,split,MRR,S@1,S@10,S@100,S@1000,ms_per_query
+aggregation,bm25_maxp,train,0.0393,0.02,0.0667,0.1533,0.3267,76.9
+aggregation,dense_maxp,train,0.06,0.04,0.1,0.2267,0.4933,376.7
+aggregation,hybrid_rrf_maxp,train,0.0866,0.0667,0.1267,0.2467,0.46,12.3
+aggregation,bm25_sum_top3,train,0.0373,0.0267,0.06,0.1667,0.3667,4.1
+aggregation,dense_sum_top3,train,0.0346,0.0133,0.0867,0.1733,0.5067,4.2
+aggregation,hybrid_rrf_sum_top3,train,0.0713,0.04,0.16,0.28,0.5133,12.1

@@ -1,0 +1,4 @@
+system,n,MRR_before,MRR_after,S@10_before,S@10_after
+"Hybrid search, no LLM",45,0.4162,0.3596,0.556,0.533
+Rewrite + hard filters,45,0.6297,0.1856,0.956,0.311
+Rewrite + soft filters (ours),45,0.6379,0.2719,1.0,0.622

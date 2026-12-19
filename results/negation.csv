@@ -1,0 +1,9 @@
+system,MRR,S@10,n
+Official BM25,0.0375,0.067,15
+Official dense (fine-tuned),0.0519,0.267,15
+GPT-4 alone (official),0.2,0.2,15
+Ours: BM25,0.0747,0.067,15
+Ours: dense,0.069,0.2,15
+Ours: hybrid,0.1725,0.2,15
+Ours: LLM alone (closed-book),0.25,0.333,15
+Ours: full system,0.5262,0.6,15

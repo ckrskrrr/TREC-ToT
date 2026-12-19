@@ -1,0 +1,15 @@
+experiment,system,split,MRR,S@1,S@10,S@100,S@1000,ms_per_query
+fusion,rrf_k=20,train,0.0882,0.06,0.12,0.2467,0.4667,10.9
+fusion,rrf_k=60,train,0.0866,0.0667,0.1267,0.2467,0.46,10.0
+fusion,rrf_k=100,train,0.0843,0.06,0.1467,0.2533,0.4667,11.0
+fusion,weighted_bm25=0.2,train,0.0764,0.0533,0.12,0.2267,0.5133,7.9
+fusion,weighted_bm25=0.35,train,0.0912,0.0667,0.1333,0.2667,0.54,8.5
+fusion,weighted_bm25=0.5,train,0.0909,0.0667,0.1467,0.2667,0.5267,11.4
+fusion,weighted_bm25=0.65,train,0.0705,0.0467,0.12,0.2267,0.4667,13.4
+fusion,weighted_bm25=0.8,train,0.052,0.02,0.1067,0.18,0.4133,22.7
+fusion,movie_rrf(bm25_doc+dense_150),train,0.0927,0.06,0.1667,0.32,0.5333,108.5
+fusion,movie_rrf(bm25_doc+dense_150+bm25_150),train,0.0869,0.06,0.1133,0.3133,0.5,46.4
+fusion,movie_rrf(bm25_doc+dense_250),train,0.088,0.06,0.1333,0.3,0.5467,194.9
+fusion,movie_rrf(bm25_doc+dense_150+dense_250),train,0.0924,0.06,0.14,0.2933,0.5467,138.7
+fusion,movie_rrf(bm25_doc+bm25_250+dense_250),train,0.0786,0.0533,0.12,0.2733,0.5067,32.5
+fusion,movie_rrf(bm25_doc+dense_250+dense_doc),train,0.0655,0.04,0.1133,0.34,0.5533,94.7

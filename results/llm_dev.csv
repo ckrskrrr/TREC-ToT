@@ -1,0 +1,7 @@
+experiment,system,split,MRR,S@1,S@10,S@100,S@1000,ms_per_query
+llm_dev,rewrite_filters,dev,0.2057,0.1533,0.3133,0.4667,0.6067,1826.6
+llm_dev,closed_book,dev,0.2049,0.1733,0.2667,0.2667,0.2667,3167.8
+llm_dev,llm_candidates,dev,0.2316,0.16,0.44,0.5533,0.6733,22.8
+llm_dev,full,dev,0.3841,0.3467,0.4467,0.5533,0.6733,3146.0
+llm_dev,rerank_only,dev,0.2349,0.2133,0.2667,0.3533,0.5933,3096.6
+llm_dev,rewrite_filters+rerank,dev,0.3335,0.2933,0.3867,0.4667,0.6067,3392.6

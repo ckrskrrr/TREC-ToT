@@ -1,0 +1,5 @@
+role,model,calls_cached,avg_input_tokens,avg_output_tokens
+rewrite,gemini-3.1-flash-lite,342,451,97
+closed_book,gemini-flash-lite-latest,156,245,225
+rerank,gemini-flash-lite-latest,318,7901,116
+"full system, per search",,3,8597,438

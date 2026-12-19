@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip-of-the-Tongue Movie Search</title>
+<style>
+  body { font: 15px/1.5 "Segoe UI", system-ui, sans-serif; color: #1f2937; background: #f9fafb; margin: 0; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: #6b7280; margin: 0 0 16px; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 110px; padding: 10px; font: inherit;
+             border: 1px solid #d1d5db; border-radius: 8px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0 18px; }
+  button { padding: 8px 18px; font: inherit; font-weight: 600; color: #fff; background: #1d4ed8;
+           border: 0; border-radius: 8px; cursor: pointer; }
+  button:disabled { background: #93a3c8; cursor: wait; }
+  .info { background: #eef2ff; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 14px; }
+  .card { display: flex; gap: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+          padding: 12px; margin-bottom: 10px; }
+  .card img, .noimg { width: 70px; height: 105px; object-fit: cover; border-radius: 6px; flex: none; background: #e5e7eb; }
+  .title { font-weight: 600; font-size: 16px; }
+  .meta { color: #6b7280; font-size: 13px; }
+  .tag { font-size: 11px; color: #b45309; border: 1px solid #b45309; border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+  .gold { font-size: 12px; font-weight: 600; color: #fff; background: #0f766e; border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+  .card.hit { border: 2px solid #0f766e; }
+  .answer { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 6px 12px; margin-bottom: 10px; font-size: 14px; }
+  .passage { margin-top: 4px; font-size: 14px; color: #374151; display: -webkit-box; -webkit-line-clamp: 5;
+             -webkit-box-orient: vertical; overflow: hidden; }
+  mark { background: #fde68a; padding: 0 1px; }
+  footer { color: #6b7280; font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tip-of-the-Tongue Movie Search</h1>
+  <p class="sub">Describe a movie you half-remember. Results come only from our own index of 232k Wikipedia pages.</p>
+
+  <textarea id="q" placeholder="e.g. A movie from the early 2000s about three people living in an apartment who never run into each other..."></textarea>
+  <div class="row">
+    <button id="go">Search</button>
+    <label><input type="checkbox" id="llm" checked> Use LLM (rewrite + re-rank)</label>
+    <span id="status" class="meta"></span>
+  </div>
+  <div id="answer" class="answer" hidden></div>
+
+  <div id="info" class="info" hidden></div>
+  <div id="results"></div>
+
+  <footer>
+    Posters from <a href="https://www.themoviedb.org/">TMDB</a>. This product uses the TMDB API but is not endorsed or
+    certified by TMDB. Course project: Kerun Chen &amp; Shawn Li.
+  </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let known = [];  // demo queries with a known answer (dev set); a pasted query that matches one gets its answer marked
+const STOP = new Set("about after again also and any are because been before being but can could did does from had has have her his how into its just like more most not one only other our out over really some such than that the their them then there these they this those through very was were what when where which while who will with would you your movie film remember think".split(" "));
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function highlight(text, query) {
+  const words = [...new Set(query.toLowerCase().match(/[a-z]{4,}/g) || [])].filter(w => !STOP.has(w));
+  let out = esc(text);
+  if (words.length) out = out.replace(new RegExp("\\b(" + words.join("|") + ")\\w*", "gi"), "<mark>$&</mark>");
+  return out;
+}
+
+async function search() {
+  const query = $("q").value.trim();
+  if (!query) return;
+  const useLlm = $("llm").checked;
+  $("go").disabled = true;
+  $("status").textContent = useLlm ? "Searching... (LLM steps take 10-40 s)" : "Searching...";
+  $("results").innerHTML = "";
+  $("info").hidden = true;
+  $("answer").hidden = true;
+  const norm = t => t.trim().split(/\s+/).join(" ").toLowerCase();
+  const current = known.find(ex => norm(ex.text) === norm(query)) || null;  // edited text -> no known answer
+  try {
+    const r = await fetch("/api/search", { method: "POST", headers: { "Content-Type": "application/json" },
+                                           body: JSON.stringify({ query, use_llm: useLlm }) });
+    const data = await r.json();
+    const rw = data.info.rewrite, ms = data.info.ms || {};
+    const parts = [];
+    if (rw) {
+      parts.push(`<b>LLM rewrite:</b> ${esc(rw.query)}`);
+      const hints = [];
+      if (rw.year_range) hints.push(`years ${rw.year_range[0]}-${rw.year_range[1]}`);
+      if (rw.countries.length) hints.push(`country: ${esc(rw.countries.join(", "))}`);
+      if (rw.exclusions.length) hints.push(`not: ${esc(rw.exclusions.join(", "))}`);
+      if (rw.kind) hints.push(rw.kind === "tv" ? "TV show" : "film");
+      if (hints.length) parts.push(`<b>Soft filters:</b> ${hints.join(" · ")}`);
+    }
+    const t = v => v < 1000 ? `${Math.round(v)} ms` : `${(v / 1000).toFixed(1)} s`;
+    parts.push(`<span class="meta">Time: ${t(ms.total)}` +
+      Object.entries(ms).filter(([k]) => k !== "total").map(([k, v]) => ` · ${k.replace("_", " ")} ${t(v)}`).join("") +
+      (ms.total < 100 ? " (answers cached)" : "") + "</span>");
+    $("info").innerHTML = parts.join("<br>");
+    $("info").hidden = false;
+    const hitRank = current ? (data.results.find(m => m.doc_id === current.answer_id) || {}).rank : null;
+    if (current) {
+      $("answer").innerHTML = `Known answer: <b>${esc(current.answer)}</b> — ` +
+        (hitRank ? `found at <b>#${hitRank}</b>` : "not in the top 10") +
+        (current.note ? ` <span class="meta">(${esc(current.note)})</span>` : "");
+      $("answer").hidden = false;
+    }
+    $("results").innerHTML = data.results.map(m => `
+      <div class="card${current && m.doc_id === current.answer_id ? " hit" : ""}">
+        ${m.poster ? `<img src="${esc(m.poster)}" alt="">` : `<div class="noimg"></div>`}
+        <div>
+          <div class="title">${m.rank}. <a href="${esc(m.wikipedia)}" target="_blank">${esc(m.title)}</a>
+            ${current && m.doc_id === current.answer_id ? '<span class="gold">✓ known answer</span>' : ""}
+            ${m.llm_guess ? '<span class="tag">LLM also guessed</span>' : ""}</div>
+          <div class="meta">${[m.year, m.countries.join(", "), m.kind === "tv" ? "TV" : "film"].filter(Boolean).join(" · ")}</div>
+          <div class="passage">${highlight(m.passage, query)}</div>
+        </div>
+      </div>`).join("") || "<p>No results.</p>";
+    $("status").textContent = "";
+  } catch (e) {
+    $("status").textContent = "Error: " + e;
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+$("go").onclick = search;
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) search(); });
+// known answers for the demo queries (no buttons: queries are pasted by hand)
+const params = new URLSearchParams(location.search);
+fetch("/api/examples").then(r => r.json()).then(list => { known = list; }).catch(() => {}).finally(() => {
+  // ?q=...&llm=0 fills the box and searches on load (used for slide screenshots)
+  if (params.get("q")) { $("q").value = params.get("q"); $("llm").checked = params.get("llm") !== "0"; search(); }
+});
+</script>
+</body>
+</html>

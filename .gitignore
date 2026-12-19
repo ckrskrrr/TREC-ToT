@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Raw dataset and derived data
+TREC-TOT/
+*.jsonl.gz
+*.faiss
+*.npy
+*.npz
+*.sqlite
+
+# Internal notes and local-only files
+CLAUDE.md
+personal_test_set/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Editors / OS
+.DS_Store
+Thumbs.db

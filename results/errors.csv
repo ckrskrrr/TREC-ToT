@@ -1,0 +1,5 @@
+outcome,queries,share
+ranked #1,52,0.347
+"seen by the re-ranker (top 30), not first",23,0.153
+"retrieved, outside the top 30",26,0.173
+not retrieved at all,49,0.327

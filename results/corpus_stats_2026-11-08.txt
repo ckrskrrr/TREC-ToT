@@ -1,0 +1,75 @@
+..50000 docs 435s
+..100000 docs 665s
+..150000 docs 871s
+..200000 docs 1054s
+{
+ "seconds": 1166,
+ "peak_mem_mb": 23,
+ "docs": 231852,
+ "bad_lines": 0,
+ "unique_ids": 231848,
+ "duplicate_ids": {
+  "4729": 2,
+  "5313": 2,
+  "55720": 2,
+  "2115377": 2
+ },
+ "classes": {
+  "film": 159052,
+  "tv": 72127,
+  "other": 673
+ },
+ "has_plot": 132848,
+ "plot_keys": {
+  "plot": 103517,
+  "synopsis": 16459,
+  "premise": 7853,
+  "plot summary": 2818,
+  "summary": 1621,
+  "story": 1138,
+  "storyline": 242
+ },
+ "has_year": 227796,
+ "has_country": 198179,
+ "lead_words": 17904145,
+ "plot_words": 40191006,
+ "indexed_words": 77538498,
+ "full_text_words": 115714660,
+ "passages_est": 1355875,
+ "avg_unique_terms_per_passage": 71.6,
+ "queries": {
+  "train": {
+   "n": 150,
+   "ids_match_qrels": true,
+   "wikipedia_id_matches_qrel": 150,
+   "has_imdb": 150,
+   "has_wikidata": 150,
+   "words_median": 119,
+   "words_max": 429
+  },
+  "dev": {
+   "n": 150,
+   "ids_match_qrels": true,
+   "wikipedia_id_matches_qrel": 150,
+   "has_imdb": 150,
+   "has_wikidata": 150,
+   "words_median": 111,
+   "words_max": 546
+  }
+ },
+ "gold_train": {
+  "n": 145,
+  "in_corpus": 145,
+  "no_plot": 4,
+  "tv": 10,
+  "other_class": 0
+ },
+ "gold_dev": {
+  "n": 148,
+  "in_corpus": 148,
+  "no_plot": 16,
+  "tv": 13,
+  "other_class": 0
+ },
+ "gold_both_splits": 7
+}
